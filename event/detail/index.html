@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -9,122 +10,200 @@
     })(window,document,'script','dataLayer','GTM-P72Q2MKR');
   </script>
   <!-- End Google Tag Manager -->
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>イベント詳細</title>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>イベント | Photosec</title>
+
+  <link rel="stylesheet" type="text/css" href="../../css/bootstrap.css" />
+  <link href="../../css/font-awesome.min.css" rel="stylesheet" />
+  <link href="../../css/style.css" rel="stylesheet" />
+  <link href="../../css/responsive.css" rel="stylesheet" />
+
   <style>
-    body {
-      font-family: sans-serif;
-      max-width: 800px;
-      margin: 60px auto;
-      padding: 0 20px;
+    .event_section .img-box img {
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
     }
 
-    h1 {
-      font-size: 1.8rem;
-      margin-bottom: 12px;
+    .event_section .detail-box {
+      padding: 45px 30px;
     }
 
-    h2 {
-      font-size: 1.1rem;
-      margin: 32px 0 12px;
+    .event_section .detail-box h2 {
+      text-transform: none;
     }
 
-    .back {
-      display: inline-block;
-      margin-bottom: 24px;
-      color: #666;
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-
-    .desc {
-      color: #444;
-      line-height: 1.7;
-    }
-
-    .notice {
-      border: 1px solid #f0c36d;
-      background: #fff8e5;
-      border-radius: 8px;
-      padding: 16px 20px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      border: 1px solid #ddd;
-      padding: 8px 12px;
-      text-align: left;
-      word-break: break-all;
-    }
-
-    th {
-      background: #f5f5f5;
-      width: 30%;
-    }
-
-    .event-card {
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 16px;
-      text-decoration: none;
-      color: inherit;
+    .other_event_section .event-box {
       display: block;
+      margin-top: 30px;
+      color: #000;
+      text-decoration: none;
+      box-shadow: 0 0 8px 0 rgba(0, 0, 0, 0.15);
+      transition: all 0.3s;
     }
 
-    .event-card:hover {
-      background: #f5f5f5;
+    .other_event_section .event-box:hover {
+      box-shadow: 0 0 12px 0 rgba(0, 0, 0, 0.3);
     }
 
-    .event-card h3 {
-      font-size: 1rem;
-      margin: 0 0 8px;
+    .other_event_section .event-box img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
     }
 
-    .event-card p {
-      margin: 0;
-      color: #666;
-      font-size: 0.85rem;
+    .other_event_section .event-box .event-name {
+      padding: 15px 20px;
+      font-weight: 600;
+    }
+
+    .other_event_section .event-box .event-more {
+      display: block;
+      padding: 0 20px 15px;
+      color: #85310c;
+      font-size: 14px;
+      text-transform: uppercase;
     }
   </style>
 </head>
-<body>
+
+<body class="sub_page">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P72Q2MKR"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <a class="back" href="../../">← トップへ戻る</a>
+  <div class="hero_area">
+    <!-- header section -->
+    <header class="header_section">
+      <nav class="navbar navbar-expand-lg custom_nav-container">
+        <div class="custom_menu-btn">
+          <button onclick="openNav()">
+            <span class="s-1"> </span>
+            <span class="s-2"> </span>
+            <span class="s-3"> </span>
+          </button>
+        </div>
+        <div id="myNav" class="overlay">
+          <div class="menu_btn-style ">
+            <button onclick="closeNav()">
+              <span class="s-1"> </span>
+              <span class="s-2"> </span>
+              <span class="s-3"> </span>
+            </button>
+          </div>
+          <div class="overlay-content">
+            <a href="../../index.html">Home</a>
+            <a href="../../about.html">About</a>
+            <a href="../../Portfolio.html">Portfolio</a>
+            <a href="../../index.html#contact_blog">Contact</a>
+          </div>
+        </div>
+        <a class="navbar-brand" href="../../index.html">
+          <span>
+            Photosec
+          </span>
+        </a>
+        <a href="../../index.html#contact_blog" class="call_btn">
+          Call Us Now
+        </a>
+      </nav>
+    </header>
+    <!-- end header section -->
+  </div>
 
-  <h1 id="event-title">イベント詳細</h1>
-  <div id="event-body"></div>
+  <!-- event section -->
+  <section class="about_section event_section">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="img-box col-lg-8 col-md-7">
+          <img id="event-image" src="../../images/slider-img.jpg" alt="" />
+        </div>
+        <div class="detail-box detail_box_common col-lg-4 col-md-5 text_center">
+          <div class="heading_container heading_center">
+            <h2 id="event-title">
+              イベント
+            </h2>
+          </div>
+          <p id="event-desc"></p>
+          <a id="event-cta" href="../../index.html#contact_blog">
+            お問い合わせ
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- end event section -->
 
-  <h2>URLパラメータ</h2>
-  <table id="param-table"></table>
+  <!-- other events section -->
+  <section class="other_event_section layout_padding">
+    <div class="container">
+      <div class="heading_container heading_center">
+        <h2>
+          他のイベント
+        </h2>
+      </div>
+      <div class="row" id="event-list"></div>
+    </div>
+  </section>
+  <!-- end other events section -->
 
-  <h2>他のイベント</h2>
-  <div id="event-list"></div>
+  <!-- footer section -->
+  <footer class="footer_section">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-xl-6">
+          <p>
+            &copy; <span id="displayYear"></span> All Rights Reserved. Design
+            by
+            <a href="https://html.design/">Free Html Templates</a>
+          </p>
+        </div>
+        <div class="col-xl-6">
+          <div class="link_box">
+            <a href="../../index.html">Home</a>
+            <a href="../../about.html">About</a>
+            <a href="../../Portfolio.html">Portfolio</a>
+            <a href="../../index.html#contact_blog">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- end footer section -->
 
+  <script src="../../js/jquery-3.4.1.min.js"></script>
+  <script src="../../js/bootstrap.js"></script>
   <script>
+    // Menu và năm ở footer (lấy từ js/custom.js, bỏ phần owlCarousel vì trang này không dùng)
+    function openNav() {
+      $("#myNav").addClass("menu_width");
+      $(".menu_btn-style").fadeIn();
+    }
+    function closeNav() {
+      $("#myNav").removeClass("menu_width");
+      $(".menu_btn-style").fadeOut();
+    }
+    document.getElementById("displayYear").textContent = new Date().getFullYear();
+
     // Thêm / sửa sự kiện ở đây. Key là giá trị của ?id=
     var EVENTS = {
       'ehime': {
         title: '愛媛エリア限定「選べる快適設備100万円分」プ',
-        description: '愛媛エリア限定のイベントです。'
+        description: '愛媛エリア限定のイベントです。',
+        image: '../../images/slider-img.jpg'
       },
       '50off': {
-        title: '50%off',
-        description: '期間限定50%オフキャンペーン。'
+        title: '50% OFF',
+        description: '期間限定50%オフキャンペーン。',
+        image: '../../images/slider-img2.jpg'
       },
       '15off': {
-        title: '15%off',
-        description: '期間限定15%オフキャンペーン。'
+        title: '15% OFF',
+        description: '期間限定15%オフキャンペーン。',
+        image: '../../images/slider-img3.jpg'
       }
     };
 
@@ -133,61 +212,47 @@
     var ev = id ? EVENTS[id] : null;
 
     var titleEl = document.getElementById('event-title');
-    var bodyEl = document.getElementById('event-body');
+    var descEl = document.getElementById('event-desc');
+    var imgEl = document.getElementById('event-image');
+    var ctaEl = document.getElementById('event-cta');
 
-    // Chỉ dùng textContent, không dùng innerHTML, để tránh chèn script qua URL
+    // Chỉ dùng textContent để tránh chèn script qua URL
     if (ev) {
       titleEl.textContent = ev.title;
-      document.title = ev.title + ' | イベント詳細';
-      var p = document.createElement('p');
-      p.className = 'desc';
-      p.textContent = ev.description;
-      bodyEl.appendChild(p);
+      descEl.textContent = ev.description;
+      imgEl.src = ev.image;
+      imgEl.alt = ev.title;
+      document.title = ev.title + ' | Photosec';
     } else {
-      var box = document.createElement('div');
-      box.className = 'notice';
-      box.textContent = id
-        ? 'イベント「' + id + '」が見つかりません。'
-        : 'URLに ?id= を指定してください（例: ?id=ehime）。';
-      bodyEl.appendChild(box);
+      titleEl.textContent = 'イベントが見つかりません';
+      descEl.textContent = '下の一覧からイベントを選んでください。';
+      ctaEl.textContent = 'トップへ戻る';
+      ctaEl.href = '../../index.html';
     }
 
-    // Bảng liệt kê toàn bộ tham số trên URL (id, utm_source, ...)
-    var table = document.getElementById('param-table');
-    var hasParam = false;
-    params.forEach(function (value, key) {
-      hasParam = true;
-      var tr = document.createElement('tr');
-      var th = document.createElement('th');
-      var td = document.createElement('td');
-      th.textContent = key;
-      td.textContent = value;
-      tr.appendChild(th);
-      tr.appendChild(td);
-      table.appendChild(tr);
-    });
-    if (!hasParam) {
-      var tr = document.createElement('tr');
-      var td = document.createElement('td');
-      td.textContent = 'パラメータなし';
-      tr.appendChild(td);
-      table.appendChild(tr);
-    }
-
-    // Link sang các sự kiện khác
+    // Các sự kiện khác
     var list = document.getElementById('event-list');
     Object.keys(EVENTS).forEach(function (key) {
       if (key === id) return;
+      var col = document.createElement('div');
+      col.className = 'col-md-4';
       var a = document.createElement('a');
-      a.className = 'event-card';
+      a.className = 'event-box';
       a.href = '?id=' + encodeURIComponent(key);
-      var h3 = document.createElement('h3');
-      h3.textContent = EVENTS[key].title;
-      var p = document.createElement('p');
-      p.textContent = '詳細はこちら →';
-      a.appendChild(h3);
-      a.appendChild(p);
-      list.appendChild(a);
+      var img = document.createElement('img');
+      img.src = EVENTS[key].image;
+      img.alt = EVENTS[key].title;
+      var name = document.createElement('div');
+      name.className = 'event-name';
+      name.textContent = EVENTS[key].title;
+      var more = document.createElement('span');
+      more.className = 'event-more';
+      more.textContent = '詳細はこちら →';
+      a.appendChild(img);
+      a.appendChild(name);
+      a.appendChild(more);
+      col.appendChild(a);
+      list.appendChild(col);
     });
 
     // Đẩy id sự kiện vào dataLayer để GTM bắt được
@@ -199,4 +264,5 @@
     });
   </script>
 </body>
+
 </html>

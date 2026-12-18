@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-P72Q2MKR');
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>イベント詳細</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin: 32px 0 12px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: #666;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .desc {
+      color: #444;
+      line-height: 1.7;
+    }
+
+    .notice {
+      border: 1px solid #f0c36d;
+      background: #fff8e5;
+      border-radius: 8px;
+      padding: 16px 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 12px;
+      text-align: left;
+      word-break: break-all;
+    }
+
+    th {
+      background: #f5f5f5;
+      width: 30%;
+    }
+
+    .event-card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .event-card:hover {
+      background: #f5f5f5;
+    }
+
+    .event-card h3 {
+      font-size: 1rem;
+      margin: 0 0 8px;
+    }
+
+    .event-card p {
+      margin: 0;
+      color: #666;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P72Q2MKR"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <a class="back" href="../../">← トップへ戻る</a>
+
+  <h1 id="event-title">イベント詳細</h1>
+  <div id="event-body"></div>
+
+  <h2>URLパラメータ</h2>
+  <table id="param-table"></table>
+
+  <h2>他のイベント</h2>
+  <div id="event-list"></div>
+
+  <script>
+    // Thêm / sửa sự kiện ở đây. Key là giá trị của ?id=
+    var EVENTS = {
+      'ehime': {
+        title: '愛媛エリア限定「選べる快適設備100万円分」プ',
+        description: '愛媛エリア限定のイベントです。'
+      },
+      '50off': {
+        title: '50%off',
+        description: '期間限定50%オフキャンペーン。'
+      },
+      '15off': {
+        title: '15%off',
+        description: '期間限定15%オフキャンペーン。'
+      }
+    };
+
+    var params = new URLSearchParams(window.location.search);
+    var id = params.get('id');
+    var ev = id ? EVENTS[id] : null;
+
+    var titleEl = document.getElementById('event-title');
+    var bodyEl = document.getElementById('event-body');
+
+    // Chỉ dùng textContent, không dùng innerHTML, để tránh chèn script qua URL
+    if (ev) {
+      titleEl.textContent = ev.title;
+      document.title = ev.title + ' | イベント詳細';
+      var p = document.createElement('p');
+      p.className = 'desc';
+      p.textContent = ev.description;
+      bodyEl.appendChild(p);
+    } else {
+      var box = document.createElement('div');
+      box.className = 'notice';
+      box.textContent = id
+        ? 'イベント「' + id + '」が見つかりません。'
+        : 'URLに ?id= を指定してください（例: ?id=ehime）。';
+      bodyEl.appendChild(box);
+    }
+
+    // Bảng liệt kê toàn bộ tham số trên URL (id, utm_source, ...)
+    var table = document.getElementById('param-table');
+    var hasParam = false;
+    params.forEach(function (value, key) {
+      hasParam = true;
+      var tr = document.createElement('tr');
+      var th = document.createElement('th');
+      var td = document.createElement('td');
+      th.textContent = key;
+      td.textContent = value;
+      tr.appendChild(th);
+      tr.appendChild(td);
+      table.appendChild(tr);
+    });
+    if (!hasParam) {
+      var tr = document.createElement('tr');
+      var td = document.createElement('td');
+      td.textContent = 'パラメータなし';
+      tr.appendChild(td);
+      table.appendChild(tr);
+    }
+
+    // Link sang các sự kiện khác
+    var list = document.getElementById('event-list');
+    Object.keys(EVENTS).forEach(function (key) {
+      if (key === id) return;
+      var a = document.createElement('a');
+      a.className = 'event-card';
+      a.href = '?id=' + encodeURIComponent(key);
+      var h3 = document.createElement('h3');
+      h3.textContent = EVENTS[key].title;
+      var p = document.createElement('p');
+      p.textContent = '詳細はこちら →';
+      a.appendChild(h3);
+      a.appendChild(p);
+      list.appendChild(a);
+    });
+
+    // Đẩy id sự kiện vào dataLayer để GTM bắt được
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'event_detail_view',
+      event_id: id || '(none)',
+      event_found: !!ev
+    });
+  </script>
+</body>
+</html>

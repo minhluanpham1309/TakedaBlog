@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/test/403", "destination": "/api/error-403" },
+    { "source": "/test/429", "destination": "/api/error-429" }
+  ]
+}
